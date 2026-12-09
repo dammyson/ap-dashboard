@@ -34,15 +34,15 @@ export const optionFormats: RoleOption[] = [
 interface props {
   surveyQuestions: SurveyQuestion[];
   setSurveyQuestions: React.Dispatch<React.SetStateAction<SurveyQuestion[]>>;
-  surveyId?: number;
-  setQuestionId?: React.Dispatch<React.SetStateAction<number | undefined>>;
+  surveyId?: string;
+  setQuestionId?: React.Dispatch<React.SetStateAction<string | undefined>>;
   setDeleteModal?: React.Dispatch<React.SetStateAction<boolean>>;
-  setOptionId?: React.Dispatch<React.SetStateAction<number | undefined>>;
+  setOptionId?: React.Dispatch<React.SetStateAction<string | undefined>>;
 }
 
 export interface deleteIcon {
-  questionId: number | null;
-  optionId: number | null;
+  questionId: string | null;
+  optionId: string | null;
   visible: boolean;
 }
 

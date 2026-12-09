@@ -28,25 +28,25 @@ export const useManageCustomer = () => {
   const getCustomerTable = async () => {
     try {
       setIsLoading(true);
-      const data = await fetch(
-        `${baseURL}admin/customer/customer-information`,
-        {
-          method: 'GET',
-          headers: {
-            Accept: 'application/json',
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`,
-          },
+      const data = await fetch(`${baseURL}admin/customer/information`, {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
         },
-      );
+      });
       const res = await data.json();
       setIsLoading(false);
       if (res?.error) {
         toast.error(res.message);
       } else {
-        setCustomersData(res.users_table_data.reverse());
+        const list =
+          res.data?.users_table_data ?? res.data ?? res.users_table_data ?? [];
+        setCustomersData([...list].reverse());
       }
     } catch (error) {
+      setIsLoading(false);
       toast.error((error as MutationErrorPayload)?.data?.message);
     }
   };
@@ -55,7 +55,7 @@ export const useManageCustomer = () => {
     try {
       setIsChartLoading(true);
       const data = await fetch(
-        `${baseURL}admin/customer/${id}/user-revenue/charts/${period}`,
+        `${baseURL}admin/customer/${id}/revenue-chart/${period}`,
         {
           method: 'GET',
           headers: {
@@ -73,9 +73,10 @@ export const useManageCustomer = () => {
       } else {
         setShowDropdown(false);
         setIsSucess(true);
-        setChartData(res);
+        setChartData(res.data ?? res);
       }
     } catch (error) {
+      setIsChartLoading(false);
       toast.error((error as MutationErrorPayload)?.data?.message);
     }
   };
@@ -84,7 +85,7 @@ export const useManageCustomer = () => {
     try {
       setFetching(true);
       const data = await fetch(
-        `${baseURL}admin/customer/${id}/users-information`,
+        `${baseURL}admin/customer/${id}/flight-analytics`,
         {
           method: 'GET',
           headers: {
@@ -99,7 +100,7 @@ export const useManageCustomer = () => {
       if (res?.error) {
         toast.error(res.message);
       } else {
-        setCustomer(res);
+        setCustomer(res.data ?? res);
       }
     } catch (error) {
       setFetching(false);
@@ -107,7 +108,7 @@ export const useManageCustomer = () => {
     }
   };
 
-  const allocatePonit = async (id: number, value: AllocatePonit) => {
+  const allocatePonit = async (id: string, value: AllocatePonit) => {
     if (user?.role === 'sub-admin') {
       setAccessDenied(true);
       return;
@@ -115,9 +116,9 @@ export const useManageCustomer = () => {
     try {
       setIsPontLoading(true);
       const data = await fetch(
-        `${baseURL}admin/customer/${id}/award-point-manually`,
+        `${baseURL}admin/customer/${id}/award-points`,
         {
-          method: 'PUT',
+          method: 'POST',
           headers: {
             Accept: 'application/json',
             'Content-Type': 'application/json',
@@ -140,6 +141,7 @@ export const useManageCustomer = () => {
         toast.success(res.message);
       }
     } catch (error) {
+      setIsPontLoading(false);
       toast.error((error as MutationErrorPayload)?.data?.message);
     }
   };

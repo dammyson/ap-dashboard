@@ -29,7 +29,7 @@ export const useChangePassword = () => {
     try {
       setLoading(true);
       const patchData = await fetch(
-        `${baseURL}admin/settings/profile/change-password`,
+        `${baseURL}admin/settings/change-password`,
         {
           method: 'PATCH',
           headers: {

@@ -91,11 +91,11 @@ export const UseTicketsPurchased = () => {
       },
       {
         title: 'PAYMENT METHOD',
-        dataIndex: 'paymentMethod',
-        key: 'paymentMethod',
+        dataIndex: 'payment_method',
+        key: 'payment_method',
         className: 'payment-method',
-        render: (_, { paymentMethod }) => {
-          return <div>{renderValue(paymentMethod)}</div>;
+        render: (_, { payment_method }) => {
+          return <div>{renderValue(payment_method)}</div>;
         },
       },
       {
