@@ -128,13 +128,13 @@ const SurveyQuestionCard = ({
                     onChange={(e) =>
                       handleOptionChange(item.id, id, e.target.value)
                     }
-                    onFocus={() => handleDisplayIcon(item.id, id)}
-                    onBlur={() => handleHideIcon(item.id, id)}
+                    onFocus={() => handleDisplayIcon(item.id, String(id))}
+                    onBlur={() => handleHideIcon(item.id, String(id))}
                     placeholder={`Option ${id + 1}`}
                     className='w-[90%] text-lg 640:text-xl 960:text-2xl py-3 pr-9 border-t-0 border-x-0 border-b border-b-[#C7C7CC] font-normal focus:ring-0 placeholder:text-light-primary-deep_black'
                   />
                   {showDeleteIcon.questionId === item.id &&
-                    showDeleteIcon.optionId === id &&
+                    showDeleteIcon.optionId === String(id) &&
                     showDeleteIcon.visible &&
                     item.options.length !== 1 && (
                       <span

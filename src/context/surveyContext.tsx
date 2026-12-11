@@ -43,7 +43,7 @@ interface SurveyProviderProps {
 export const SurveyProvider: React.FC<SurveyProviderProps> = ({ children }) => {
   const defaultQuestion: SurveyQuestion[] = [
     {
-      id: 1,
+      id: '1',
       question_text: '',
       is_multiple_choice: 0,
       options: [...questionOption],
