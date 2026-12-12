@@ -34,7 +34,7 @@ export const useTeamMembers = () => {
       setIsLoading(false);
       if (res?.error) {
         toast.error(res?.message);
-      } else setTeamMembers(res.admin_data);
+      } else setTeamMembers(res.data);
     } catch (err) {
       toast.error((err as MutationErrorPayload)?.data?.message);
     }
@@ -70,7 +70,7 @@ export const useTeamMembers = () => {
     }
   };
 
-  const deleteAdmin = async (id: number) => {
+  const deleteAdmin = async (id: string) => {
     try {
       setIsDeleting(true);
       const data = await fetch(
@@ -137,7 +137,7 @@ export const useAddMembers = () => {
   const handleAddMembers = async (values: AddAdmins) => {
     try {
       setisLoading(true);
-      const data = await fetch(`${baseURL}admin/admin-register`, {
+      const data = await fetch(`${baseURL}admin/invite`, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`,
@@ -145,7 +145,8 @@ export const useAddMembers = () => {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          user_name: values.userName,
+          first_name: values.first_name,
+          last_name: values.last_name,
           email: values.email,
           role: values.selectedRole,
         }),

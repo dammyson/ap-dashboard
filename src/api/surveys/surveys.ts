@@ -29,18 +29,17 @@ export const useSurvey = () => {
   const getSurvey = async (value: FilterSurveyTable) => {
     try {
       setIsLoading(true);
-      const data = await fetch(`${baseURL}admin/surveys/survey-table`, {
-        method: 'POST',
+      const params = new URLSearchParams();
+      if (value.title) params.append('title', value.title);
+      if (value.startDate) params.append('from_date', value.startDate);
+      if (value.endDate) params.append('to_date', value.endDate);
+      const query = params.toString() ? `?${params.toString()}` : '';
+      const data = await fetch(`${baseURL}admin/surveys${query}`, {
+        method: 'GET',
         headers: {
           Accept: 'application/json',
-          'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({
-          title: value.title,
-          from_date: value.startDate,
-          to_date: value.endDate,
-        }),
       });
       const res = await data.json();
       setIsLoading(false);
@@ -48,18 +47,19 @@ export const useSurvey = () => {
         toast.error(res.message);
         setIsSucess(false);
       } else {
-        setSurveys(res.surveys);
+        setSurveys(res.data?.surveys ?? res.data ?? res.surveys ?? []);
         setIsSucess(true);
         setSurveyTitle(undefined);
         setStartDate(undefined);
         setEndDate(undefined);
       }
     } catch (error) {
+      setIsLoading(false);
       toast.error((error as MutationErrorPayload)?.data?.message);
     }
   };
 
-  const tooglePublish = async (id: number) => {
+  const tooglePublish = async (id: string) => {
     try {
       if (endActiveSurvey) {
         setisDeactivating(true);
@@ -93,7 +93,7 @@ export const useSurvey = () => {
     }
   };
 
-  const deleteSurvey = async (id: number) => {
+  const deleteSurvey = async (id: string) => {
     try {
       setLoading(true);
       const data = await fetch(`${baseURL}admin/surveys/${id}/delete`, {
@@ -157,8 +157,8 @@ export const useManageSurvey = () => {
   const [endActiveSurvey, setEndActiveSurvey] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteModal, setDeleteModal] = useState(false);
-  const [questionId, setQuestionId] = useState<number>();
-  const [optionId, setOptionId] = useState<number>();
+  const [questionId, setQuestionId] = useState<string>();
+  const [optionId, setOptionId] = useState<string>();
   const [isDeactivating, setisDeactivating] = useState(false);
   const {
     surveyTitle,
@@ -237,7 +237,7 @@ export const useManageSurvey = () => {
     }
   };
 
-  const showSurvey = async (id: number) => {
+  const showSurvey = async (id: string) => {
     try {
       setShowLoading(true);
       const data = await fetch(`${baseURL}admin/surveys/${id}`, {
@@ -253,13 +253,15 @@ export const useManageSurvey = () => {
       if (res?.error) {
         toast.error(res.message);
       } else {
-        const surveyData = res.surveyData.survey;
+        const surveyData = res.data?.survey ?? res.data ?? res.surveyData?.survey ?? res;
         setSurvey(surveyData);
         setSurveyTitle(surveyData.title);
         setSurveyQuestions(surveyData.questions);
         setDuration(getRoleOptionFromDuration(surveyData.duration_of_survey));
         setPoints(surveyData.points_awarded);
-        setImagePreview(res.surveyData.image_url_link);
+        setImagePreview(
+          res.data?.image_url ?? res.data?.image_url_link ?? res.surveyData?.image_url_link ?? null,
+        );
       }
     } catch (error) {
       toast.error((error as MutationErrorPayload)?.data?.message);
@@ -284,15 +286,15 @@ export const useManageSurvey = () => {
       if (res?.error) {
         toast.error(res.message);
       } else {
-        setSurveyBanner(res.image_url);
-        setImagePreview(res.image_url_link);
+        setSurveyBanner(res.data?.image_url ?? res.image_url);
+        setImagePreview(res.data?.image_url ?? res.data?.image_url_link ?? res.image_url_link);
       }
     } catch (error) {
       toast.error((error as MutationErrorPayload)?.data?.message);
     }
   };
 
-  const editSurvey = async (id: number, value: CreateSurvey) => {
+  const editSurvey = async (id: string, value: CreateSurvey) => {
     try {
       if (!value.is_active) {
         setIsDraftLoading(true);
@@ -366,7 +368,7 @@ export const useManageSurvey = () => {
     }
   };
 
-  const deleteQuestion = async (surveyId: number, questionId: number) => {
+  const deleteQuestion = async (surveyId: string, questionId: string) => {
     try {
       setIsDeleting(true);
       const data = await fetch(
@@ -395,9 +397,9 @@ export const useManageSurvey = () => {
     }
   };
   const deleteOption = async (
-    surveyId: number,
-    questionId: number,
-    optionId: number,
+    surveyId: string,
+    questionId: string,
+    optionId: string,
   ) => {
     try {
       setIsDeleting(true);

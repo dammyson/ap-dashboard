@@ -14,6 +14,8 @@ interface UserContextType {
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
   token: string | null;
   setToken: React.Dispatch<React.SetStateAction<string | null>>;
+  refreshToken: string | null;
+  setRefreshToken: React.Dispatch<React.SetStateAction<string | null>>;
   accessDenied: boolean;
   setAccessDenied: React.Dispatch<React.SetStateAction<boolean>>;
 }
@@ -39,6 +41,10 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     return storedToken ? storedToken : null;
   });
 
+  const [refreshToken, setRefreshToken] = useState<string | null>(() => {
+    return sessionStorage.getItem('admin_refresh_token');
+  });
+
   const [user, setUser] = useState<User | null>(() => {
     const storedUser = sessionStorage.getItem('admin_user');
     return storedUser ? JSON.parse(storedUser) : null;
@@ -49,11 +55,14 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     token
       ? sessionStorage.setItem('admin_token', token)
       : sessionStorage.removeItem('admin_token');
-  }, [user, token]);
+    refreshToken
+      ? sessionStorage.setItem('admin_refresh_token', refreshToken)
+      : sessionStorage.removeItem('admin_refresh_token');
+  }, [user, token, refreshToken]);
 
   return (
     <UserContext.Provider
-      value={{ user, setUser, token, setToken, accessDenied, setAccessDenied }}
+      value={{ user, setUser, token, setToken, refreshToken, setRefreshToken, accessDenied, setAccessDenied }}
     >
       <>
         {children}

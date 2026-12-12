@@ -12,7 +12,7 @@ export const useSurveyColumn = (
   setSurveyModal: ModalStateSetter,
   setisPublished: React.Dispatch<React.SetStateAction<boolean | undefined>>,
   setViewDelete: ModalStateSetter,
-  setSurveyId: React.Dispatch<React.SetStateAction<number | undefined>>,
+  setSurveyId: React.Dispatch<React.SetStateAction<string | undefined>>,
   setIsActive: React.Dispatch<React.SetStateAction<boolean>>,
 ) => {
   const navigate = useNavigate();

@@ -21,7 +21,8 @@ interface Props {
   data: ByScreenResolution[];
 }
 
-export const HorizontalBarChart = ({ data }: Props) => {
+export const HorizontalBarChart = ({ data = [] }: Props) => {
+  if (!Array.isArray(data)) return null;
   const chartColors = [
     '#357AF6',
     '#F09436',

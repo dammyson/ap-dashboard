@@ -31,8 +31,8 @@ export const UseActivivtyLog = (openModal: OpenActivity) => {
         render: (_, record) => {
           return (
             <span>
-              {record.admin.user_name
-                ? record.admin.user_name.split(' ').slice(0, 2).join(' ')
+              {record.first_name
+                ? `${record.first_name} ${record.last_name ?? ''}`.trim()
                 : '---'}
             </span>
           );
@@ -44,7 +44,7 @@ export const UseActivivtyLog = (openModal: OpenActivity) => {
         key: 'role',
         className: 'role-column',
         render: (_, record) => {
-          return <span> {record.admin.role ? record.admin.role : '---'}</span>;
+          return <span> {record.role ? record.role : '---'}</span>;
         },
       },
       {

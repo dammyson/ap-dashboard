@@ -28,8 +28,8 @@ export const useExportLogs = () => {
       .map((row) => {
         return {
           created_at: dayjs(row.created_at).format('DD-MM-YYYY'),
-          user_name: row.admin.user_name,
-          role: row.admin.role,
+          user_name: `${row.first_name} ${row.last_name}`,
+          role: row.role,
           activity_type: row.activity_type,
           description: row.description,
           ip_address: row.ip_address,
@@ -42,8 +42,8 @@ export const useExportLogs = () => {
         data.map((header) => {
           return {
             Date: header.created_at,
-            Name: header.admin.user_name,
-            Role: header.admin.role,
+            Name: `${header.first_name} ${header.last_name}`,
+            Role: header.role,
             Activity: header.activity_type,
             Description: header.description,
             Ip_Address: header.ip_address,
@@ -104,8 +104,8 @@ export const useExportLogs = () => {
     // Prepare data for the table
     const tableData = data.map((log) => [
       dayjs(log.created_at).format('YYYY-MM-DD hh:mma'),
-      log.admin.user_name,
-      log.admin.role,
+      `${log.first_name} ${log.last_name}`,
+      log.role,
       log.activity_type,
       log.description,
       log.ip_address,
@@ -196,8 +196,8 @@ export const useExportLogs = () => {
       const tr = tbody.insertRow();
       const cells = [
         dayjs(row.created_at).format('YYYY-MM-DD hh:mma'),
-        row.admin.user_name,
-        row.admin.role,
+        `${row.first_name} ${row.last_name}`,
+        row.role,
         row.activity_type,
         row.description,
         row.ip_address,

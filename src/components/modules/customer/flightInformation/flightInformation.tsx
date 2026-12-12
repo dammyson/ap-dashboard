@@ -12,33 +12,33 @@ export const FlightInfo = ({ customer }: UsageProp) => {
   const UserFlightDetails = [
     {
       title: 'Date of registration',
-      dateOfRegisteration: dayjs(customer?.user_date_of_reg).format(
-        'YYYY-MM-DD',
-      ),
+      dateOfRegisteration: customer?.flight_analytics?.registration_date
+        ? dayjs(customer.flight_analytics.registration_date).format('YYYY-MM-DD')
+        : '---',
     },
     { title: 'Travel preferences', preference: 'Window Seat' },
     {
       title: 'Last flight',
       lastFlight: {
-        depatureTime: dayjs(customer?.last_flight?.departure_time).format(
-          'YYYY-MM-DD',
-        ),
-        originCity: customer?.last_flight?.origin_city,
-        origin: customer?.last_flight?.origin,
-        destinationCity: customer?.last_flight?.destination_city,
-        destination: customer?.last_flight?.destination,
+        depatureTime: customer?.flight_analytics?.last_flight_date
+          ? dayjs(customer.flight_analytics.last_flight_date).format('YYYY-MM-DD')
+          : null,
+        originCity: null,
+        origin: null,
+        destinationCity: null,
+        destination: null,
       },
     },
     {
       title: 'Upcoming flight',
       upcomingFlight: {
-        depatureTime: dayjs(customer?.upcoming_flight?.departure_time).format(
-          'YYYY-MM-DD',
-        ),
-        originCity: customer?.upcoming_flight?.origin_city,
-        origin: customer?.upcoming_flight?.origin,
-        destinationCity: customer?.upcoming_flight?.destination_city,
-        destination: customer?.upcoming_flight?.destination,
+        depatureTime: customer?.flight_analytics?.next_flight_date
+          ? dayjs(customer.flight_analytics.next_flight_date).format('YYYY-MM-DD')
+          : null,
+        originCity: null,
+        origin: null,
+        destinationCity: null,
+        destination: null,
       },
     },
   ];
@@ -48,12 +48,10 @@ export const FlightInfo = ({ customer }: UsageProp) => {
       <div className='grid grid-cols-1 768:grid-cols-2 1024:flex 1024:items-start justify-items-center 1024:justify-between gap-3'>
         {UserFlightDetails.map((user, i) => {
           const isLastFlight = user.title === 'Last flight';
-          const flight = isLastFlight
-            ? customer?.last_flight
-            : customer?.upcoming_flight;
           const flightData = isLastFlight
             ? user.lastFlight
             : user.upcomingFlight;
+          const hasDate = !!flightData?.depatureTime;
           return (
             <div key={i}>
               <div className='text-center 1024:text-start'>
@@ -65,7 +63,7 @@ export const FlightInfo = ({ customer }: UsageProp) => {
                     ? user.dateOfRegisteration
                     : user.title === 'Travel preferences'
                       ? user.preference
-                      : flight !== null
+                      : hasDate
                         ? flightData?.depatureTime
                         : '---'}
                 </p>
@@ -81,10 +79,10 @@ export const FlightInfo = ({ customer }: UsageProp) => {
                 >
                   <div>
                     <p className='font-medium text-xl 360:text-2xl 480:text-[26px] 1240:text-[26px] 1400:text-[30px] '>
-                      {flight !== null ? flightData?.originCity : '---'}
+                      {hasDate ? flightData?.originCity : '---'}
                     </p>
                     <p className='text-[10px] 360:text-sm 480:text-[16px]'>
-                      {flight !== null ? flightData?.origin : '---'}
+                      {hasDate ? flightData?.origin : '---'}
                     </p>
                   </div>
                   <div className='pt-[10px]'>
@@ -95,10 +93,10 @@ export const FlightInfo = ({ customer }: UsageProp) => {
                   </div>
                   <div>
                     <p className='font-medium text-xl 360:text-2xl 480:text-[26px] 1240:text-[26px] 1400:text-[30px] '>
-                      {flight !== null ? flightData?.destinationCity : '---'}
+                      {hasDate ? flightData?.destinationCity : '---'}
                     </p>
                     <p className='text-[10px] 360:text-sm 480:text-[16px]'>
-                      {flight !== null ? flightData?.destination : '---'}
+                      {hasDate ? flightData?.destination : '---'}
                     </p>
                   </div>
                 </div>

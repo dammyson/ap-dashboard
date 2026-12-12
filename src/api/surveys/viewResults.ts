@@ -10,7 +10,7 @@ export const useViewSurveyResult = () => {
   const [participants, setParticipants] = useState([]);
   const [results, setResults] = useState<ViewResult[]>([]);
   const [isloading, setIsLoading] = useState(false);
-  const getSurveyParticipants = async (id: number) => {
+  const getSurveyParticipants = async (id: string) => {
     setLoading(true);
     try {
       const data = await fetch(`${baseURL}admin/surveys/${id}/participants`, {
@@ -25,14 +25,15 @@ export const useViewSurveyResult = () => {
       if (res?.error) {
         toast.error(res.message);
       } else {
-        setParticipants(res.users);
+        setParticipants(res.data?.users ?? res.data ?? res.users ?? []);
       }
     } catch (error) {
+      setLoading(false);
       toast.error((error as MutationErrorPayload)?.data?.message);
     }
   };
 
-  const getSurveyResults = async (id: number) => {
+  const getSurveyResults = async (id: string) => {
     try {
       setIsLoading(true);
       const data = await fetch(`${baseURL}admin/surveys/${id}/survey-result`, {
@@ -47,9 +48,10 @@ export const useViewSurveyResult = () => {
       if (res?.error) {
         toast.error(res.message);
       } else {
-        setResults(res.results);
+        setResults(res.data?.results ?? res.data ?? res.results ?? []);
       }
     } catch (error) {
+      setIsLoading(false);
       toast.error((error as MutationErrorPayload)?.data?.message);
     }
   };

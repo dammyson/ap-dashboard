@@ -1,13 +1,14 @@
 export interface TeamMembers {
-  image_url_link: string;
-  user_name: string;
+  image_url: string | null;
+  first_name: string;
+  last_name: string;
   role: string;
   email: string;
-  id: number;
+  id: string;
 }
 
 export interface SurveyType {
-  id: number;
+  id: string;
   title: string;
   created_at: string;
   is_published: boolean;
@@ -44,7 +45,7 @@ export interface TicketsPurchasedViaApp {
   created_at: string;
   ticket_type: string;
   amount: number;
-  paymentMethod: string;
+  payment_method: string;
   status: string;
   user: {
     email: string;
@@ -59,7 +60,7 @@ export interface TotalRevenueType {
   transaction_type: string;
   amount: number;
   payment_method: string;
-  channel: string;
+  payment_channel: string;
   country: string;
   currency: string;
   // transactionCount: number;
@@ -92,95 +93,70 @@ export interface Args<T> {
 }
 
 export interface GraphValues {
-  name: string;
+  name?: string;
+  day?: string;
   total_amount: number;
 }
 
 export interface CustomerInfomation {
-  id: number;
+  id: string;
   title: string;
-  image_url_link: string;
-  user_first_name: string;
-  user_last_name: string;
+  image_url: string | null;
+  first_name: string;
+  last_name: string;
   email: string;
   nationality: string;
   peace_id: number;
 }
 
+interface CustomerChartCurrencies {
+  GBP: number;
+  NGN: number;
+  USD: number;
+}
+interface CustomerChartDataItem {
+  name: string;
+  currencies: CustomerChartCurrencies;
+}
 export interface CustomerChart {
-  ancillary: {
-    ancillary_amount: number;
-    ancillary_data: GraphValues[];
+  flight_bookings: {
+    flight_data: CustomerChartDataItem[];
+    flight_amount: CustomerChartCurrencies;
+  };
+  in_app_purchases: {
+    purchase_data: CustomerChartDataItem[];
+    purchase_amount: CustomerChartCurrencies;
+  };
+  gamification: {
+    gamification_data: CustomerChartDataItem[];
+    gamification_amount: CustomerChartCurrencies;
   };
   revenue: {
-    revenue_amount: number;
-    revenue_data: GraphValues[];
-  };
-  ticket: {
-    ticket_amount: number;
-    ticket_data: GraphValues[];
+    revenue_data: CustomerChartDataItem[];
+    revenue_amount: CustomerChartCurrencies;
   };
 }
 
 export interface ICustomer {
-  user_image_url_link: string;
-  user_firstname: string;
-  user_lastname: string;
-  user_phonenumber: string;
-  user_refferal_Count: number;
-  user_total_flight_flown: number;
-  user_date_of_reg: string;
-  user_point: number;
-  user_all_time_point: number;
-  tier_information: {
-    tier_description: string;
-    tier_name: string;
-    tier_rank: number;
-    user_point: number;
+  customer: {
+    first_name: string;
+    last_name: string;
+    phone_number: string;
+    loyalty_tier: string;
   };
-  last_flight: {
-    amount: string;
-    arrival_time: string;
-    booking_id: string;
-    created_at: string;
-    departure_time: string;
-    destination: string;
-    destination_city: string;
-    flight_distance: number;
-    flight_duration: string;
-    flight_number: string;
-    id: number;
-    origin: string;
-    origin_city: string;
-    passenger_name: string;
-    passenger_type: string;
-    peace_id: string;
-    ticket_type: string;
-    trip_type: string;
-    updated_at: string;
+  loyalty_analytics: {
+    active_points: number;
+    total_points: number;
+    total_flights: number;
+    total_referrals: number;
+    frequent_flyer_miles: number;
   };
-  upcoming_flight: {
-    amount: string;
-    arrival_time: string;
-    booking_id: string;
-    created_at: string;
-    departure_time: string;
-    destination: string;
-    destination_city: string;
-    flight_distance: number;
-    flight_duration: string;
-    flight_number: string;
-    id: number;
-    origin: string;
-    origin_city: string;
-    passenger_name: string;
-    passenger_type: string;
-    peace_id: string;
-    ticket_type: string;
-    trip_type: string;
-    updated_at: string;
+  flight_analytics: {
+    registration_date: string;
+    last_flight_date: string | null;
+    next_flight_date: string | null;
   };
-  user_activity: CustomerActivityLog[];
+  activit_log_table: CustomerActivityLog[] | null;
 }
 
 export interface CustomerActivityLog {
@@ -190,14 +166,14 @@ export interface CustomerActivityLog {
 }
 
 export interface typeActivityLog {
-  created_at: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  role: string;
   activity_type: string;
   description: string;
   ip_address: string;
-  admin: {
-    user_name: string;
-    role: string;
-  };
+  created_at: string;
 }
 
 export interface MutationErrorPayload {
@@ -213,17 +189,16 @@ export interface Login {
 }
 
 export interface User {
-  id: number;
-  user_name: string;
-  created_at: string;
+  id: string;
+  first_name: string;
+  last_name: string;
   email: string;
-  email_verified_at: string | null;
-  image_url_link: string | null;
-  otp: string;
-  otp_expires_at: string;
   role: string;
-  updated_at: string;
+  image_url: string | null;
   phone_number: string | null;
+  email_verified_at: string | null;
+  created_at?: string;
+  updated_at?: string;
 }
 
 export interface ChangePassword {
@@ -232,7 +207,8 @@ export interface ChangePassword {
   confirmPassword: string;
 }
 export interface AddAdmins {
-  userName: string;
+  first_name: string;
+  last_name: string;
   email: string;
   selectedRole: string;
 }
@@ -259,13 +235,13 @@ export interface EditProfile {
 }
 
 export interface SurveyOption {
-  id: number;
+  id: string;
   option_text: string;
   value: string;
 }
 
 export interface SurveyQuestion {
-  id: number;
+  id: string;
   question_text: string;
   is_multiple_choice: number;
   options: SurveyOption[];
@@ -372,6 +348,7 @@ export interface NotificationsType {
 
 export interface RecentActivity {
   title: string;
-  details: string;
+  details?: string;
+  description?: string;
   created_at: string;
 }

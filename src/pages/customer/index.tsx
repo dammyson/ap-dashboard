@@ -21,7 +21,7 @@ import { CustomDropdown } from '@/components/Dropdown/customDropdown';
 
 function Customer() {
   const { user } = useUser();
-  const [userId, setUserId] = useState<number | null>(null);
+  const [userId, setUserId] = useState<string | null>(null);
   const {
     loading,
     customersData,
@@ -37,7 +37,7 @@ function Customer() {
   } = useManageCustomer();
   const { tableColumns } = useCustomerInformation(setIsModalOpen, setUserId);
 
-  const handleAllocatePoint = (id: number) => {
+  const handleAllocatePoint = (id: string) => {
     allocatePonit(id, {
       points: (selectedPoint as number) || 0,
       reason: selectedReason as string,
@@ -66,7 +66,7 @@ function Customer() {
         <div className='1240:pr-12'>
           <div>
             <WelcomeMessage
-              username={user?.user_name.split(' ')[0]}
+              username={user?.first_name}
               description="Let's review today's insights"
             />
           </div>

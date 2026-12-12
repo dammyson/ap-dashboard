@@ -3,9 +3,10 @@ import { RoleOption } from '@/pages/settings/profile';
 import { deleteIcon } from '../createSurvery/questions';
 
 export const questionOption: SurveyOption[] = [
-  { id: 1, option_text: '', value: 'option1' },
-  { id: 2, option_text: '', value: 'option2' },
+  { id: '1', option_text: '', value: 'option1' },
+  { id: '2', option_text: '', value: 'option2' },
 ];
+
 
 interface props {
   surveyQuestions: SurveyQuestion[];
@@ -18,7 +19,7 @@ export const useSurveyForm = ({
   setSurveyQuestions,
   setShowDeleteIcon,
 }: props) => {
-  const handleSelectFormat = (id: number, format: RoleOption) => {
+  const handleSelectFormat = (id: string, format: RoleOption) => {
     setSurveyQuestions((prevQuestions) =>
       prevQuestions.map((question) => {
         if (question.id === id) {
@@ -34,7 +35,7 @@ export const useSurveyForm = ({
 
   const handleAddQuestion = () => {
     const newQuestion: SurveyQuestion = {
-      id: surveyQuestions.length + 1,
+      id: String(surveyQuestions.length + 1),
       question_text: '',
       is_multiple_choice: 0,
       options: [...questionOption],
@@ -42,18 +43,18 @@ export const useSurveyForm = ({
     setSurveyQuestions([...surveyQuestions, newQuestion]);
   };
 
-  const handleRemoveQuestion = (questionId: number) => {
+  const handleRemoveQuestion = (questionId: string) => {
     setSurveyQuestions((prevQuestion) =>
       prevQuestion.filter((question) => question.id !== questionId),
     );
   };
 
-  const handleAddOption = (questionId: number) => {
+  const handleAddOption = (questionId: string) => {
     setSurveyQuestions((prevQuestion) =>
       prevQuestion.map((question) => {
         if (question.id === questionId) {
-          const newOption = {
-            id: question.options.length + 1,
+          const newOption: SurveyOption = {
+            id: String(question.options.length + 1),
             option_text: '',
             value: `option${question.options.length + 1}`,
           };
@@ -68,7 +69,7 @@ export const useSurveyForm = ({
     );
   };
 
-  const handleDisplayIcon = (questionId: number, index: number) => {
+  const handleDisplayIcon = (questionId: string, index: string) => {
     setShowDeleteIcon({
       questionId: questionId,
       optionId: index,
@@ -76,7 +77,7 @@ export const useSurveyForm = ({
     });
   };
 
-  const handleHideIcon = (questionId: number, index: number) => {
+  const handleHideIcon = (questionId: string, index: string) => {
     setShowDeleteIcon({
       questionId: questionId,
       optionId: index,
@@ -85,7 +86,7 @@ export const useSurveyForm = ({
   };
 
   const handleOptionChange = (
-    questionId: number,
+    questionId: string,
     index: number,
     value: string,
   ) => {
@@ -108,7 +109,7 @@ export const useSurveyForm = ({
     );
   };
 
-  const handleRemoveOption = (questionId: number, index: number) => {
+  const handleRemoveOption = (questionId: string, index: number) => {
     setSurveyQuestions((prevQuestions) =>
       prevQuestions.map((question) => {
         if (question.id === questionId) {
@@ -127,7 +128,7 @@ export const useSurveyForm = ({
 
   const handleQuestionText = (
     e: React.ChangeEvent<HTMLInputElement>,
-    questionId: number,
+    questionId: string,
   ) => {
     const newValue = e.target.value;
     setSurveyQuestions((prev) =>
