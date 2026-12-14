@@ -25,11 +25,8 @@ export const Header = ({ hasWelcomeMessage = false }: Props) => {
   //   return messages.filter((unreadMessages) => !unreadMessages.isRead).length;
   // };
 
-  const actualImageUrl = getActualImageUrl(user?.image_url_link);
-  const shouldShowImage =
-    actualImageUrl &&
-    actualImageUrl !== 'https://srv575046.hstgr.cloud/storage/' &&
-    actualImageUrl !== 'http://127.0.0.1:8000/storage/';
+  const actualImageUrl = getActualImageUrl(user?.image_url);
+  const shouldShowImage = !!actualImageUrl;
 
   return (
     <div className='flex w-full h-20 gap-5 560:gap-10 items-center justify-between px-2 mb-6 768:px-4'>
@@ -37,7 +34,7 @@ export const Header = ({ hasWelcomeMessage = false }: Props) => {
         {hasWelcomeMessage ? (
           <div className='mt-5'>
             <WelcomeMessage
-              username={user?.user_name.split(' ')[1]}
+              username={user?.last_name}
               description="Let's review today's insights"
             />
           </div>
@@ -66,7 +63,7 @@ export const Header = ({ hasWelcomeMessage = false }: Props) => {
             getBackgroundColor={getColor}
             size={48}
             initials={
-              user?.user_name ? getInitials(user?.user_name) : undefined
+              user ? getInitials(`${user.first_name} ${user.last_name}`) : undefined
             }
             onClick={() => navigate('/settings')}
             className='hidden 560:flex cursor-pointer'

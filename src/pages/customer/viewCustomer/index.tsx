@@ -50,7 +50,7 @@ function ViewCustomer() {
     }
   };
 
-  const sortedActivity = customer?.user_activity.sort((a, b) => {
+  const sortedActivity = (customer?.activit_log_table ?? []).sort((a, b) => {
     return dayjs(b.created_at).valueOf() - dayjs(a.created_at).valueOf();
   });
 
@@ -71,28 +71,28 @@ function ViewCustomer() {
               <div className=' font-medium text-xl 768:text-2xl 960:text-[26px] 1240:text-[24px] 1400:text-[28px] flex items-center justify-center gap-2 768:gap-4'>
                 <p className='text-light-blue-main flex items-center text-nowrap'>
                   <span className='inline-block min-w-2 min-h-2 1300:w-3 1300:h-3 rounded-full bg-light-blue-main mr-[6px] 768:mr-3'></span>
-                  {customer?.user_firstname.startsWith('guest')
-                    ? customer?.user_firstname.slice(0, num)
-                    : customer?.user_firstname}{' '}
-                  {customer?.user_lastname.startsWith('guest')
-                    ? customer?.user_lastname.slice(0, num)
-                    : customer?.user_lastname}
+                  {customer?.customer?.first_name?.startsWith('guest')
+                    ? customer?.customer?.first_name.slice(0, num)
+                    : customer?.customer?.first_name}{' '}
+                  {customer?.customer?.last_name?.startsWith('guest')
+                    ? customer?.customer?.last_name.slice(0, num)
+                    : customer?.customer?.last_name}
                 </p>
                 <p className='text-light-blue-main hidden 640:flex items-center  '>
                   <span className='inline-block min-w-2 min-h-2 1300:w-3 1300:h-3 rounded-full bg-light-blue-main mr-[6px] 768:mr-3'></span>
-                  {customer?.user_phonenumber.startsWith('guest')
-                    ? customer?.user_phonenumber.slice(
+                  {customer?.customer?.phone_number?.startsWith('guest')
+                    ? customer?.customer?.phone_number.slice(
                         6,
-                        customer?.user_phonenumber.length,
+                        customer?.customer?.phone_number.length,
                       )
-                    : customer?.user_phonenumber}
+                    : customer?.customer?.phone_number}
                 </p>
                 <p className='text-light-grey-600 hidden 640:flex  items-center text-nowrap'>
                   <span className='inline-block min-w-2 min-h-2 1300:w-3 1300:h-3 rounded-full bg-light-blue-main mr-[6px] 768:mr-3'></span>
                   Loyalty tier -{' '}
                   <span className='text-light-secondary-orange uppercase'>
                     {' '}
-                    {customer?.tier_information.tier_name}
+                    {customer?.customer?.loyalty_tier}
                   </span>
                 </p>
               </div>
@@ -112,10 +112,10 @@ function ViewCustomer() {
             {customer && (
               <CustomerOverView
                 fetching={fetching}
-                user_referral_Count={customer?.user_refferal_Count}
-                user_total_flight_flown={customer?.user_total_flight_flown}
-                user_point={customer?.user_point}
-                user_all_time_point={customer?.user_all_time_point}
+                user_referral_Count={customer?.loyalty_analytics?.total_referrals ?? 0}
+                user_total_flight_flown={customer?.loyalty_analytics?.total_flights ?? 0}
+                user_point={customer?.loyalty_analytics?.active_points ?? 0}
+                user_all_time_point={customer?.loyalty_analytics?.total_points ?? 0}
               />
             )}
           </div>

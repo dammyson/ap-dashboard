@@ -70,11 +70,11 @@ export const UseTotalRevenue = () => {
       },
       {
         title: 'CHANNEL',
-        dataIndex: 'channel',
-        key: 'channel',
+        dataIndex: 'payment_channel',
+        key: 'payment_channel',
         className: 'channel',
-        render: (_, { channel }) => {
-          return <div>{renderValue(channel)}</div>;
+        render: (_, { payment_channel }) => {
+          return <div>{renderValue(payment_channel)}</div>;
         },
       },
       // {

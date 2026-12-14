@@ -101,7 +101,7 @@ function ActivityLog() {
         <Header />
         <div className='flex flex-col gap-2 560:block'>
           <WelcomeMessage
-            username={user?.user_name.split(' ')[0]}
+            username={user?.first_name}
             description="Let's review today's insights"
           />
           <div>
@@ -287,12 +287,9 @@ function ActivityLog() {
                             'YYYY-MM-DD hh:mma',
                           )
                         ) : activity.key === 'user' ? (
-                          selectedRecord.admin.user_name
-                            .split(' ')
-                            .slice(0, 2)
-                            .join(' ')
+                          `${selectedRecord.first_name ?? ''} ${selectedRecord.last_name ?? ''}`.trim()
                         ) : activity.key === 'role' ? (
-                          selectedRecord.admin.role
+                          selectedRecord.role
                         ) : activity.key === 'activityType' ? (
                           selectedRecord.activity_type
                         ) : activity.key === 'description' ? (

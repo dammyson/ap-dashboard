@@ -1,7 +1,7 @@
 import { BorderRadius, Button, ButtonSize } from '../../../components/button';
 import { Input, InputState } from '../../../components/input';
 import { Email } from '../../../components/svg/auth/AuthIcons';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import mainLogo from '../../../assets/logos/main_logo.png';
 import { useLogin } from '@/api/auth';
 import { emailRegex } from '@/utils/regex';
@@ -15,6 +15,28 @@ function ForgotPassword() {
   const [otp, setOtp] = useState(new Array(4).fill(''));
   const [allFields, setAllFields] = useState(false);
   const otpRef = useRef<(HTMLInputElement | null)[]>([]);
+  const [countdown, setCountdown] = useState(0);
+  const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const startCountdown = useCallback(() => {
+    setCountdown(60);
+    if (countdownRef.current) clearInterval(countdownRef.current);
+    countdownRef.current = setInterval(() => {
+      setCountdown((prev) => {
+        if (prev <= 1) {
+          clearInterval(countdownRef.current!);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (countdownRef.current) clearInterval(countdownRef.current);
+    };
+  }, []);
   const {
     isloading,
     forgotPassword,
@@ -137,7 +159,7 @@ function ForgotPassword() {
               isloading ? (
                 <Spinner className='text-white w-5 h-5 768:w-7 768:h-7' />
               ) : (
-                'Send link'
+                'Send'
               )
             }
             radius={BorderRadius.Large}
@@ -145,7 +167,10 @@ function ForgotPassword() {
             size={ButtonSize.Large}
             mode='solid'
             disabled={!isValidEmail}
-            onClick={() => forgotPassword(email)}
+            onClick={() => {
+              forgotPassword(email);
+              startCountdown();
+            }}
           />
         </div>
       </div>
@@ -189,16 +214,28 @@ function ForgotPassword() {
                   <p className='text-base text-light-grey-600 text-center'>
                     Didn't receive OTP code?
                   </p>
-                  <button
-                    onClick={() => forgotPassword(email)}
-                    className='text-light-blue-main font-semibold text-[14px] cursor-pointer bg-transparent focus:outline-0'
-                  >
-                    {isloading ? (
-                      <Spinner className='text-white w-5 h-5 768:w-7 768:h-7' />
-                    ) : (
-                      ' Resend code'
-                    )}
-                  </button>
+                  {countdown > 0 ? (
+                    <p className='text-light-grey-600 font-medium text-[14px] mt-1'>
+                      Resend code in{' '}
+                      <span className='text-light-blue-main font-semibold'>
+                        {`0:${countdown.toString().padStart(2, '0')}`}
+                      </span>
+                    </p>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        forgotPassword(email);
+                        startCountdown();
+                      }}
+                      className='text-light-blue-main font-semibold text-[14px] cursor-pointer bg-transparent focus:outline-0'
+                    >
+                      {isloading ? (
+                        <Spinner className='text-white w-5 h-5 768:w-7 768:h-7' />
+                      ) : (
+                        'Resend code'
+                      )}
+                    </button>
+                  )}
                 </div>
 
                 <div className='flex justify-center items-center mt-8 '>

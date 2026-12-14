@@ -4,6 +4,10 @@ import { Photo } from '../svg/surveys/Surveys';
 import { CircleCancel } from '../svg/settings/Settings';
 import { Spin } from 'antd';
 import { LoadingOutlined } from '@ant-design/icons';
+import { toast } from 'sonner';
+
+const MAX_FILE_SIZE_MB = 1;
+const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
 
 interface props {
   imagePreview: string;
@@ -20,16 +24,24 @@ export const DragAndDrop = ({
   imageLoading,
   uploadSurveyBanner,
 }: props) => {
+  const validateAndUpload = (file: File) => {
+    if (file.size > MAX_FILE_SIZE_BYTES) {
+      toast.error(`File size exceeds ${MAX_FILE_SIZE_MB}MB. Please upload a smaller image.`);
+      return;
+    }
+    uploadSurveyBanner(file);
+  };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
     const selectedFile = e.target.files && e.target.files[0];
-    selectedFile && uploadSurveyBanner(selectedFile);
+    selectedFile && validateAndUpload(selectedFile);
   };
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     const droppedFile = e.dataTransfer.files[0];
-    droppedFile && uploadSurveyBanner(droppedFile);
+    droppedFile && validateAndUpload(droppedFile);
   };
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -50,8 +62,7 @@ export const DragAndDrop = ({
       <div className='w-full rounded-[50px] border border-light-blue-50 flex flex-col gap-2 items-center justify-center p-10'>
         {imageLoading ? (
           <Spin indicator={<LoadingOutlined style={{ fontSize: 35 }} spin />} />
-        ) : imagePreview &&
-          imagePreview !== 'https://srv575046.hstgr.cloud/storage/' ? (
+        ) : imagePreview ? (
           <div className='relative'>
             <div className=' w-[120px] 560:w-[200px] aspect-square 880:w-[350px] 880:h-[220px] 1240:w-[420px] 1240:h-[260px]  rounded-lg overflow-hidden'>
               <img
@@ -98,7 +109,7 @@ export const DragAndDrop = ({
           Drag and drop a file here
         </p>
         <p className='text-light-primary-deep_black text-base text-center 560:text-start 768:text-lg 1240:text-xl font-medium'>
-          File supported .png, .jpg & .webp
+          File supported .png, .jpg & .webp (max 1MB)
         </p>
       </div>
     </div>

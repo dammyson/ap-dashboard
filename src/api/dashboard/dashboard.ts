@@ -62,17 +62,19 @@ export const useManageDashboard = () => {
       if (res?.error) {
         toast.error(res.message);
       } else {
-        setOverView(res);
+        setOverView(res.data);
       }
     } catch (error) {
+      setIsLoading(false);
       toast.error((error as MutationErrorPayload)?.data?.message);
     }
   };
+
   const getRegisteredUsersTable = async () => {
     try {
       setIsLoading(true);
       const data = await fetch(
-        `${baseURL}admin/dashboard/total-registered-users-table`,
+        `${baseURL}admin/dashboard/total-registered-users`,
         {
           method: 'GET',
           headers: {
@@ -90,14 +92,16 @@ export const useManageDashboard = () => {
         setRegisteredUsersData(res.data);
       }
     } catch (error) {
+      setIsLoading(false);
       toast.error((error as MutationErrorPayload)?.data?.message);
     }
   };
+
   const getPurchasedTicketTable = async () => {
     try {
       setIsLoading(true);
       const data = await fetch(
-        `${baseURL}admin/dashboard/total-purchased-tickets-table`,
+        `${baseURL}admin/dashboard/total-purchased-tickets`,
         {
           method: 'GET',
           headers: {
@@ -112,9 +116,10 @@ export const useManageDashboard = () => {
       if (res?.error) {
         toast.error(res.message);
       } else {
-        setTicketsPurchasedData(res.tickets_info);
+        setTicketsPurchasedData(res.data?.tickets_info ?? []);
       }
     } catch (error) {
+      setIsLoading(false);
       toast.error((error as MutationErrorPayload)?.data?.message);
     }
   };
@@ -123,7 +128,7 @@ export const useManageDashboard = () => {
     try {
       setIsLoading(true);
       const data = await fetch(
-        `${baseURL}admin/dashboard/total-revenue-tickets-table`,
+        `${baseURL}admin/dashboard/total-revenue-tickets`,
         {
           method: 'GET',
           headers: {
@@ -138,17 +143,24 @@ export const useManageDashboard = () => {
       if (res?.error) {
         toast.error(res.message);
       } else {
-        setTotalRevenue(res.revenue_purchased);
+        setTotalRevenue(res.data?.revenue_purchased ?? []);
       }
     } catch (error) {
+      setIsLoading(false);
       toast.error((error as MutationErrorPayload)?.data?.message);
     }
   };
+
   const getAreaChart = async (period: string) => {
     try {
       setIsChartLoading(true);
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth() + 1;
+      const query =
+        period === 'yearly' ? `?year=${year}&month=${month}` : '';
       const data = await fetch(
-        `${baseURL}admin/dashboard/revenue-graph/${period}`,
+        `${baseURL}admin/dashboard/revenue-graph/${period}${query}`,
         {
           method: 'GET',
           headers: {
@@ -166,11 +178,15 @@ export const useManageDashboard = () => {
       } else {
         setShowDropdown(false);
         setIsSucess(true);
-        setRevenueGraph(res);
-
-        setChartData(res.ticket.ticket_data);
+        setRevenueGraph(res.data ?? res);
+        setChartData(
+          ((res.data ?? res)?.ticket?.ticket_data ?? []).map(
+            (item: GraphValues) => ({ ...item, name: item.name ?? item.day }),
+          ),
+        );
       }
     } catch (error) {
+      setIsChartLoading(false);
       toast.error((error as MutationErrorPayload)?.data?.message);
     }
   };
@@ -191,9 +207,10 @@ export const useManageDashboard = () => {
       if (res?.error) {
         toast.error(res.message);
       } else {
-        setUsersByDevice(res);
+        setUsersByDevice(res.data ?? res);
       }
     } catch (error) {
+      setUsersLoading(false);
       toast.error((error as MutationErrorPayload)?.data?.message);
     }
   };
@@ -214,9 +231,10 @@ export const useManageDashboard = () => {
       if (res?.error) {
         toast.error(res.message);
       } else {
-        setScreenData(res.users_and_screenResolution);
+        setScreenData(res.data?.users_and_screenResolution ?? res.users_and_screenResolution ?? []);
       }
     } catch (error) {
+      setIsScreenLoading(false);
       toast.error((error as MutationErrorPayload)?.data?.message);
     }
   };
@@ -224,7 +242,7 @@ export const useManageDashboard = () => {
   const getRecentActivities = async () => {
     try {
       setLoadingRecent(true);
-      const data = await fetch(`${baseURL}admin/dashboard/recent-table`, {
+      const data = await fetch(`${baseURL}admin/dashboard/recent-activities`, {
         method: 'GET',
         headers: {
           Accept: 'application/json',
@@ -236,9 +254,10 @@ export const useManageDashboard = () => {
       if (res?.error) {
         toast.error(res.message);
       } else {
-        setRecentActivities(res.recent_activities);
+        setRecentActivities(res.data?.recent_activities ?? res.recent_activities ?? []);
       }
     } catch (error) {
+      setLoadingRecent(false);
       toast.error((error as MutationErrorPayload)?.data?.message);
     }
   };

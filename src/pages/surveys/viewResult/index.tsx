@@ -25,7 +25,7 @@ import { Spinner } from '@/components/svg/spinner/Spinner';
 function ViewResult() {
   const navigate = useNavigate();
   const { titleId, surveyId } = useParams();
-  const id = Number(surveyId);
+  const id = surveyId ?? '';
   const { user } = useUser();
   const {
     isPointLoading,
@@ -68,7 +68,7 @@ function ViewResult() {
 
   const [currentTab, setCurrentTab] = useState(navigationItems[0]);
 
-  const handleAllocatePoint = (id: number) => {
+  const handleAllocatePoint = (id: string) => {
     allocatePonit(id, {
       points: (selectedPoint as number) || 0,
       reason: selectedReason as string,
@@ -87,7 +87,7 @@ function ViewResult() {
           <Header />
           <div className='flex flex-col gap-2 560:block'>
             <WelcomeMessage
-              username={user?.user_name.split(' ')[0]}
+              username={user?.first_name}
               description="Let's review today's insights"
             />
             <div>

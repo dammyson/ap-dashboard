@@ -50,10 +50,7 @@ function Profile() {
   // Function to extract actual image URL
 
   const actualImageUrl = getActualImageUrl(image);
-  const shouldShowImage =
-    actualImageUrl &&
-    actualImageUrl !== 'https://srv575046.hstgr.cloud/storage/' &&
-    actualImageUrl !== 'http://127.0.0.1:8000/storage/';
+  const shouldShowImage = !!actualImageUrl;
 
   return (
     <div>
@@ -116,14 +113,14 @@ function Profile() {
               textClassName='560:text-xl 960:text-4xl'
               className='!min-w-[60px] !min-h-[60px] 560:!w-[80px] 560:!h-[80px] 960:!w-[100px] 960:!h-[100px]'
               initials={
-                user?.user_name ? getInitials(user?.user_name) : undefined
+                user ? getInitials(`${user.first_name} ${user.last_name}`) : undefined
               }
             />
           )}
 
           <div className='grid gap-1.5 960:gap-3'>
             <div className='font-semibold text-lg 768:text-xl 960:text-2xl text-light-primary-black text-nowrap '>
-              {user?.user_name}
+              {user ? `${user.first_name} ${user.last_name}` : ''}
             </div>
             <span className='font-normal text-primary-black text-base 768:text-lg 960:text-xl'>
               {user?.role}
@@ -187,7 +184,7 @@ function Profile() {
           <div className='text-light-grey-200 font-medium text-[17px] 768:text-xl max-w-[569px]'>
             <Input
               label='First Name'
-              value={user?.user_name.split(' ')[0]}
+              value={user?.first_name}
               isCurved
               hasBorder
               state={InputState.READ_ONLY}
@@ -197,7 +194,7 @@ function Profile() {
           <div className='text-light-grey-200 font-medium text-[17px] 768:text-xl max-w-[569px]'>
             <Input
               label='Last Name'
-              value={user?.user_name.split(' ')[1]}
+              value={user?.last_name}
               isCurved
               hasBorder
               state={InputState.READ_ONLY}

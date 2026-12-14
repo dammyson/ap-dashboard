@@ -21,27 +21,27 @@ export const DashboardOverView = ({
     {
       title: 'Total users registered',
       value:
-        overView?.total_registered_users.total_registered_users_last_seven_days,
-      variance: overView?.total_registered_users.percentage,
+        overView?.total_registered_users?.total_registered_users_last_seven_days ?? 0,
+      variance: overView?.total_registered_users?.percentage ?? 0,
       state: 'registered',
     },
     {
       title: 'Tickets purchased via app',
-      value: overView?.total_purchased_ticket.ticket7DaysAgo,
-      variance: overView?.total_purchased_ticket.percentageChange,
+      value: overView?.total_purchased_ticket?.ticket7DaysAgo ?? 0,
+      variance: overView?.total_purchased_ticket?.percentageChange ?? 0,
       state: 'tickets',
     },
     {
       title: 'Total revenue',
-      value: overView?.total_revenue.total7daysRevenue,
-      variance: overView?.total_revenue.percentageChange,
+      value: overView?.total_revenue?.total7daysRevenue ?? 0,
+      variance: overView?.total_revenue?.percentageChange ?? 0,
       state: 'revenue',
     },
     {
       title: 'Active users',
       value:
-        overView?.total_registered_users.total_registered_users_last_seven_days,
-      variance: overView?.total_registered_users.percentage,
+        overView?.total_registered_users?.total_registered_users_last_seven_days ?? 0,
+      variance: overView?.total_registered_users?.percentage ?? 0,
       state: 'active',
     },
   ];

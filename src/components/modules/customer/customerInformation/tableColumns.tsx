@@ -5,13 +5,13 @@ import { Trophy } from '@/components/svg/surveys/Surveys';
 import { Eye } from '@/components/svg/customer/Customer';
 import { ModalStateSetter } from '../../surveys/tableColumns';
 import { useNavigate } from 'react-router';
-import { getActualImageUrl, getInitials } from '@/utils';
+import { getInitials } from '@/utils';
 import { Avatar } from '@/components/avatar/Avatar';
 import { useGetColorByChar } from '@/hooks/useGetColorByChar';
 
 export const useCustomerInformation = (
   setIsModalOpen: ModalStateSetter,
-  setUserId: React.Dispatch<React.SetStateAction<number | null>>,
+  setUserId: React.Dispatch<React.SetStateAction<string | null>>,
 ) => {
   const navigate = useNavigate();
   const { getColor } = useGetColorByChar();
@@ -19,22 +19,16 @@ export const useCustomerInformation = (
     return [
       {
         dataIndex: 'avatar',
-        key: 'image_url_link',
+        key: 'image_url',
         className: 'avatar',
         render: (_, record) => {
-          const userName = `${record.user_first_name} ${record.user_last_name}`;
-
-          const actualImageUrl = getActualImageUrl(record.image_url_link);
-          const shouldShowImage =
-            actualImageUrl &&
-            actualImageUrl !== 'https://srv575046.hstgr.cloud/storage/' &&
-            actualImageUrl !== 'http://127.0.0.1:8000/storage/';
+          const userName = `${record.first_name} ${record.last_name}`;
           return (
             <>
-              {record.image_url_link && shouldShowImage ? (
+              {record.image_url ? (
                 <div className='w-10 h-10 rounded-full overflow-hidden aspect-square'>
                   <img
-                    src={actualImageUrl}
+                    src={record.image_url}
                     alt='profile image'
                     className='w-full h-full object-cover cursor-pointer'
                   />
@@ -65,7 +59,7 @@ export const useCustomerInformation = (
         key: 'name',
         className: 'name',
         render: (_, record) => (
-          <div>{`${record.user_first_name} ${record.user_last_name}`}</div>
+          <div>{`${record.first_name} ${record.last_name}`}</div>
         ),
       },
       { title: 'EMAIL', dataIndex: 'email', key: 'email', className: 'email' },

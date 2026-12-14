@@ -51,11 +51,10 @@ function AddMembers() {
       setAccessDenied(true);
       return;
     }
-    const userName = `${firstName} ${lastName}`;
     if (!firstName || !lastName || !isValidMail || !selectedRole) {
       return;
     } else {
-      handleAddMembers({ userName, email, selectedRole: selectedRole.label });
+      handleAddMembers({ first_name: firstName, last_name: lastName, email, selectedRole: selectedRole.value as string });
     }
   };
 

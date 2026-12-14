@@ -24,7 +24,7 @@ function Surveys() {
   const navigate = useNavigate();
   const { user } = useUser();
   const [isPublished, setisPublished] = useState<boolean>();
-  const [surveyId, setSurveyId] = useState<number>();
+  const [surveyId, setSurveyId] = useState<string>();
   const [filterTable, setFilterTable] = useState(false);
   const [isFiltered, setIsFiltered] = useState(false);
   const [isActive, setIsActive] = useState(false);
@@ -98,7 +98,7 @@ function Surveys() {
         <div className='1240:pr-12'>
           <div className='flex flex-col gap-2 560:block'>
             <WelcomeMessage
-              username={user?.user_name.split(' ')[0]}
+              username={user?.first_name}
               description="Let's review today's insights"
             />
             <div>

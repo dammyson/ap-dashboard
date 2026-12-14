@@ -7,7 +7,7 @@ import clsx from 'clsx';
 import { ModalStateSetter } from '@/components/modules/surveys/tableColumns';
 import { Avatar } from '@/components/avatar/Avatar';
 import { useGetColorByChar } from '@/hooks/useGetColorByChar';
-import { getActualImageUrl, getInitials } from '@/utils';
+import { getInitials } from '@/utils';
 import { useUser } from '@/context/AppContext';
 
 export const useTeamMembersColumn = (
@@ -15,7 +15,7 @@ export const useTeamMembersColumn = (
   setUpdateTeamMember: ModalStateSetter,
   setNewRole: (role: string) => void,
   setEmail: (email: string) => void,
-  setId: (id: number) => void,
+  setId: (id: string) => void,
 ) => {
   const { getColor } = useGetColorByChar();
   const { user, setAccessDenied } = useUser();
@@ -27,16 +27,10 @@ export const useTeamMembersColumn = (
         key: 'image_url',
         width: 100,
         render: (_, record) => {
-          const actualImageUrl = getActualImageUrl(record.image_url_link);
-          const shouldShowImage =
-            actualImageUrl &&
-            actualImageUrl !== 'https://srv575046.hstgr.cloud/storage/' &&
-            actualImageUrl !== 'http://127.0.0.1:8000/storage/';
-
-          return shouldShowImage ? (
+          return record.image_url ? (
             <div className='rounded-full overflow-hidden w-8 h-8 aspect-square'>
               <img
-                src={actualImageUrl}
+                src={record.image_url}
                 alt='profile image'
                 className={clsx('w-full h-full object-cover')}
               />
@@ -45,16 +39,14 @@ export const useTeamMembersColumn = (
             <Avatar
               getBackgroundColor={getColor}
               size={36}
-              initials={
-                record.user_name ? getInitials(record.user_name) : undefined
-              }
+              initials={getInitials(`${record.first_name} ${record.last_name}`)}
             />
           );
         },
       },
       {
-        dataIndex: 'user_name',
-        key: 'user_name',
+        key: 'full_name',
+        render: (_, record) => `${record.first_name} ${record.last_name}`,
       },
       {
         dataIndex: 'role',

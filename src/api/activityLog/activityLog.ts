@@ -19,25 +19,25 @@ export const useActivityLog = () => {
   const getActivityLog = async () => {
     try {
       setLoading(true);
-      const data = await fetch(
-        `${baseURL}admin/activity-log/activity-log-table-data`,
-        {
-          method: 'GET',
-          headers: {
-            Accept: 'application/json',
-            Authorization: `Bearer ${token}`,
-          },
+      const data = await fetch(`${baseURL}admin/activity-log`, {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          Authorization: `Bearer ${token}`,
         },
-      );
+      });
       const res = await data.json();
       setLoading(false);
       if (res?.error) {
         toast.error(res.message);
       } else {
-        setActivityData(res.activityLog);
+        setActivityData(
+          res.data?.activities ?? res.data?.activity_log ?? res.activityLog ?? [],
+        );
         setIsFiltered(false);
       }
     } catch (err) {
+      setLoading(false);
       toast.error((err as MutationErrorPayload)?.data?.message);
     }
   };
@@ -45,33 +45,36 @@ export const useActivityLog = () => {
   const filterActivity = async (value: FilterActivityLog) => {
     try {
       setIsLoading(true);
-      const data = await fetch(
-        `${baseURL}admin/activity-log/filter-activity-log`,
-        {
-          method: 'POST',
-          headers: {
-            Accept: 'application/json',
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            start_date: value.startDate,
-            end_date: value.endDate,
-          }),
+      const data = await fetch(`${baseURL}admin/activity-log/filter`, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
         },
-      );
+        body: JSON.stringify({
+          start_date: value.startDate,
+          end_date: value.endDate,
+        }),
+      });
       const res = await data.json();
       setIsLoading(false);
-      if (res?.errors) {
+      if (res?.error) {
         toast.error(res.message);
         setIsFiltered(false);
       } else {
-        setActivityData(res.filtered_activity_log);
+        setActivityData(
+          res.data?.activity_log ??
+            res.data ??
+            res.filtered_activity_log ??
+            [],
+        );
         setIsFiltered(true);
         setStartDate(undefined);
         setEndDate(undefined);
       }
     } catch (err) {
+      setIsLoading(false);
       toast.error((err as MutationErrorPayload)?.data?.message);
     }
   };

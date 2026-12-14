@@ -14,7 +14,7 @@ import { Spinner } from '@/components/svg/spinner/Spinner';
 
 function TeamMembers() {
   const [addMembers, setAddMembers] = useState(false);
-  const [id, setId] = useState<number | null>(null);
+  const [id, setId] = useState<string | null>(null);
   const {
     getTeamMembers,
     teamMembers,
